@@ -1,0 +1,22 @@
+name: Site check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check for conflict markers
+        run: |
+          if grep -nE '^(<<<<<<<|=======|>>>>>>>)' index.html styles.css script.js; then
+            echo "Conflict markers found"
+            exit 1
+          fi
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
